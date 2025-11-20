@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Vos</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #c084fc, #9333ea);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            width: 95%;
+            max-width: 600px;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        h1 {
+            color: #6a1bb5;
+            font-size: 32px;
+        }
+        p {
+            font-size: 18px;
+            color: #333;
+            line-height: 1.6;
+        }
+        .carrusel {
+            position: relative;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 9/16; /* Mantiene proporción tipo celular */
+            overflow: hidden;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        .carrusel img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Muestra la imagen completa sin cortar */
+            background: #000; /* Relleno si la imagen no ocupa todo */
+            position: absolute;
+            top: 0;
+            left: 100%;
+            transition: left 1s ease;
+        }
+        .carrusel img.active {
+            left: 0;
+        }
+        .carrusel img.prev {
+            left: -100%;
+        }
+        .firma {
+            margin-top: 25px;
+            font-weight: bold;
+            color: #6a1bb5;
+            font-size: 20px;
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 26px;
+            }
+            p {
+                font-size: 16px;
+            }
+            .card {
+                padding: 15px;
+            }
+            .carrusel {
+                height: 300px;
+                max-height: 65vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="carrusel" id="carrusel">
+            <img src="foto1.jpeg" class="active">
+            <img src="foto2.jpg">
+            <img src="foto3.jpeg">
+        </div>
+
+        <h1>feliz cummm almaa</h1>
+
+        <p>Espero que la estes pasando bien :)</p>
+        <p>Quiero que sepas que siempre te tengo presente y me preocupo por vos más de lo que imaginas y estoy seguro que no soy el unico, tu familia y amigos tambien seguramente.</p>
+        <p>Ojalá pudiera estar ahí para acompañarte, abrazarte para recordarte lo fuerte y valiosa que sos.</p>
+        <p>A la distancia, sigo deseándote lo mejor. Que encuentres paz, alegría y personas que te cuiden como merecés.</p>
+        <p>La distancia no borra lo que siento. Solo me recuerda cuánto significas para mí.</p>
+        <p>Te extraño mucho... más de lo que puedo explicar. A pesar de todo, aún te quiero y sigo valorando cada momento que vivimos.</p>
+        <p>Perdoname por no poder hacer mucho más, pero aun así quise dejarte este pequeño detalle, porque merecés algo bonito en tu día.</p>
+    </div>
+
+    <script>
+        let index = 0;
+        const images = document.querySelectorAll('#carrusel img');
+
+        function cambiarImagen() {
+            images[index].classList.remove('active');
+            images[index].classList.add('prev');
+
+            index = (index + 1) % images.length;
+
+            images.forEach(img => img.classList.remove('prev'));
+            images[index].classList.add('active');
+        }
+
+        setInterval(cambiarImagen, 3000);
+    </script>
+</body>
+</html>
